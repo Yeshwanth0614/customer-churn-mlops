@@ -22,3 +22,6 @@ artifacts/
 # Raw and processed data
 data/raw/*
 data/processed/*
+
+# Application logs
+logs/
