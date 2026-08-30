@@ -111,6 +111,8 @@ def health_check():
 def predict_churn(customer: Customer):
 
     customer_data = pd.DataFrame([customer.model_dump()])
+    
+    model = load_model()
 
     prediction = int(model.predict(customer_data)[0])
 
