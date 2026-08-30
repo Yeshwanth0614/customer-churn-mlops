@@ -22,12 +22,11 @@ LOG_DIR.mkdir(exist_ok=True)
 
 
 # ============================================================
-# 2. Load model
+# 2. Model loading
 # ============================================================
 
-model = joblib.load(MODEL_PATH)
-
-
+def load_model():
+    return joblib.load(MODEL_PATH)
 # ============================================================
 # 3. Create FastAPI application
 # ============================================================
