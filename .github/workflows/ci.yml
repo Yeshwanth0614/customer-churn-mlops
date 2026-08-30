@@ -28,5 +28,18 @@ jobs:
 
       - name: Run tests
         run: pytest
+
       - name: Build Docker image
         run: docker build -t customer-churn-mlops:ci .
+
+      - name: Run Docker container
+        run: docker run -d --name churn-api-ci -p 8000:8000 customer-churn-mlops:ci
+
+      - name: Test Docker API
+        run: |
+          sleep 5
+          curl http://localhost:8000/
+
+      - name: Stop Docker container
+        if: always()
+        run: docker stop churn-api-ci
